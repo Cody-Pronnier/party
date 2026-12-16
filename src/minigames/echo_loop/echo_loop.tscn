@@ -1,0 +1,133 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/minigames/echo_loop/echo_loop.gd" id="1_game"]
+[ext_resource type="Script" path="res://src/minigames/echo_loop/echo_dial.gd" id="2_dial"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/jump.ogg" id="3_jump"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/impact.ogg" id="4_impact"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/coin.ogg" id="5_coin"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/fall.ogg" id="6_fall"]
+[ext_resource type="Script" path="res://src/minigames/echo_loop/echo_loop_scenery.gd" id="7_scenery"]
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.12, 0.08, 0.26, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.75, 0.72, 1, 1)
+ambient_light_energy = 0.6
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="EchoLoop" type="Node3D"]
+script = ExtResource("1_game")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, -0.75, 0.433013, 0, 10, 0)
+light_color = Color(1, 0.95, 0.98, 1)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+fov = 50.0
+current = true
+
+[node name="Scenery" type="Node3D" parent="."]
+script = ExtResource("7_scenery")
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Runners" type="Node3D" parent="."]
+
+[node name="RunnerSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("res://src/minigames/echo_loop/runner/echo_runner.tscn")
+spawn_path = NodePath("../Runners")
+
+[node name="LoopSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_impact")
+pitch_scale = 0.55
+bus = &"SFX"
+
+[node name="WarnSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_coin")
+pitch_scale = 0.7
+bus = &"SFX"
+
+[node name="DashSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_jump")
+volume_db = -6.0
+max_polyphony = 3
+bus = &"SFX"
+
+[node name="OrbSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_coin")
+pitch_scale = 1.3
+bus = &"SFX"
+
+[node name="OutSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_fall")
+bus = &"SFX"
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TimerCard" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+offset_left = 36.0
+offset_top = 30.0
+offset_right = 300.0
+offset_bottom = 140.0
+mouse_filter = 2
+
+[node name="HBox" type="HBoxContainer" parent="HUD/TimerCard"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Dial" type="Control" parent="HUD/TimerCard/HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("2_dial")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/TimerCard/HBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = -2
+
+[node name="LoopLabel" type="Label" parent="HUD/TimerCard/HBox/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+auto_translate_mode = 2
+
+[node name="LoopCaption" type="Label" parent="HUD/TimerCard/HBox/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+auto_translate_mode = 2
+
+[node name="FeedLabel" type="Label" parent="HUD"]
+unique_name_in_owner = true
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 100.0
+offset_bottom = 156.0
+grow_horizontal = 2
+theme_type_variation = &"HeaderMedium"
+horizontal_alignment = 1
+vertical_alignment = 1
+auto_translate_mode = 2
+
+[node name="CardsRow" type="HBoxContainer" parent="HUD"]
+unique_name_in_owner = true
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -130.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 1

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MinigameDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/minigames/minigame_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"slot_race"
+title_key = "SLOT_TITLE"
+description_key = "SLOT_DESCRIPTION"
+controls_key = "SLOT_CONTROLS"
+scene_path = "res://src/minigames/slot_race/slot_race.tscn"
+min_players = 2

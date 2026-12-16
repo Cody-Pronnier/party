@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/minigames/paint_hop/hopper/paint_hopper.gd" id="1_hopper"]
+[ext_resource type="Script" path="res://src/minigames/common/player_input.gd" id="2_input"]
+[ext_resource type="Script" path="res://src/minigames/common/character_model.gd" id="3_soldier"]
+[ext_resource type="Script" path="res://src/core/state_machine/state_machine.gd" id="4_sm"]
+[ext_resource type="Script" path="res://src/minigames/paint_hop/hopper/states/hopper_idle_state.gd" id="5_idle"]
+[ext_resource type="Script" path="res://src/minigames/paint_hop/hopper/states/hopper_hop_state.gd" id="6_hop"]
+[ext_resource type="Script" path="res://src/minigames/paint_hop/hopper/states/hopper_stunned_state.gd" id="7_stunned"]
+
+[sub_resource type="TorusMesh" id="Mesh_marker"]
+inner_radius = 0.34
+outer_radius = 0.46
+
+[sub_resource type="CylinderMesh" id="Mesh_arrow"]
+top_radius = 0.28
+bottom_radius = 0.0
+height = 0.45
+radial_segments = 4
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_star"]
+albedo_color = Color(1, 0.9, 0.25, 1)
+emission_enabled = true
+emission = Color(1, 0.85, 0.2, 1)
+
+[sub_resource type="SphereMesh" id="Mesh_star"]
+material = SubResource("Mat_star")
+radius = 0.1
+height = 0.2
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SceneReplicationConfig" id="Replication_state"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:facing")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath(".:stunned")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath(".:splash_ready")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+
+[sub_resource type="SceneReplicationConfig" id="Replication_input"]
+properties/0/path = NodePath(".:move_direction")
+properties/0/spawn = false
+properties/0/replication_mode = 1
+
+[node name="PaintHopper" type="Node3D"]
+script = ExtResource("1_hopper")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Soldier" type="Node3D" parent="Visual"]
+script = ExtResource("3_soldier")
+transform = Transform3D(-1.6, 0, 0, 0, 1.6, 0, 0, 0, -1.6, 0, 0, 0)
+
+[node name="Marker" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_marker")
+
+[node name="NameLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+pixel_size = 0.011
+billboard = 1
+no_depth_test = true
+font_size = 40
+outline_size = 12
+auto_translate_mode = 2
+
+[node name="YouArrow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 0)
+visible = false
+cast_shadow = 0
+mesh = SubResource("Mesh_arrow")
+
+[node name="Stars" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+
+[node name="Star1" type="MeshInstance3D" parent="Stars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_star")
+
+[node name="Star2" type="MeshInstance3D" parent="Stars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.05, 0.35)
+cast_shadow = 0
+mesh = SubResource("Mesh_star")
+
+[node name="Star3" type="MeshInstance3D" parent="Stars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, -0.05, -0.35)
+cast_shadow = 0
+mesh = SubResource("Mesh_star")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("4_sm")
+initial_state = NodePath("Idle")
+auto_process = false
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("5_idle")
+
+[node name="Hop" type="Node" parent="StateMachine"]
+script = ExtResource("6_hop")
+
+[node name="Stunned" type="Node" parent="StateMachine"]
+script = ExtResource("7_stunned")
+
+[node name="Input" type="Node" parent="."]
+script = ExtResource("2_input")
+
+[node name="InputSynchronizer" type="MultiplayerSynchronizer" parent="Input"]
+replication_config = SubResource("Replication_input")
+
+[node name="StateSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("Replication_state")

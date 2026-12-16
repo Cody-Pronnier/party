@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/game/pause_menu.gd" id="1_pause"]
+
+[node name="PauseMenu" type="Control" node_paths=PackedStringArray("default_focus")]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pause")
+default_focus = NodePath("Center/Panel/VBox/ResumeButton")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/Panel/VBox"]
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "PAUSE_TITLE"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Center/Panel/VBox"]
+theme_type_variation = &"ButtonGreen"
+unique_name_in_owner = true
+layout_mode = 2
+text = "PAUSE_RESUME"
+
+[node name="PauseSettingsButton" type="Button" parent="Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "MENU_SETTINGS"
+
+[node name="LeaveGameButton" type="Button" parent="Center/Panel/VBox"]
+theme_type_variation = &"ButtonRed"
+unique_name_in_owner = true
+layout_mode = 2
+text = "PAUSE_LEAVE"

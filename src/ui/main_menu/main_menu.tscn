@@ -1,0 +1,203 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/main_menu/main_menu.gd" id="1_menu"]
+[ext_resource type="Shader" path="res://src/ui/common/menu_background.gdshader" id="2_bg"]
+[ext_resource type="PackedScene" path="res://src/ui/main_menu/create_lobby_panel.tscn" id="3_create"]
+[ext_resource type="PackedScene" path="res://src/ui/lobby_browser/lobby_browser.tscn" id="4_browser"]
+[ext_resource type="PackedScene" path="res://src/ui/settings/settings_menu.tscn" id="5_settings"]
+[ext_resource type="PackedScene" path="res://src/ui/main_menu/practice_panel.tscn" id="6_practice"]
+[ext_resource type="Script" path="res://src/ui/common/menu_confetti.gd" id="7_confetti"]
+
+[sub_resource type="ShaderMaterial" id="BgMaterial"]
+shader = ExtResource("2_bg")
+
+[node name="MainMenu" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Background" type="ColorRect" parent="."]
+material = SubResource("BgMaterial")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Confetti" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("7_confetti")
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "GAME_TITLE"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"RibbonLabel"
+theme_override_font_sizes/font_size = 28
+text = "GAME_TAGLINE"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Center/VBox"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+
+[node name="Buttons" type="VBoxContainer" parent="Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 16
+
+[node name="CreateButton" type="Button" parent="Center/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_type_variation = &"ButtonOrange"
+theme_override_font_sizes/font_size = 30
+text = "MENU_CREATE_LOBBY"
+
+[node name="SoloButton" type="Button" parent="Center/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_type_variation = &"ButtonGreen"
+theme_override_font_sizes/font_size = 30
+text = "MENU_PLAY_SOLO"
+
+[node name="PracticeButton" type="Button" parent="Center/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_type_variation = &"ButtonCyan"
+theme_override_font_sizes/font_size = 30
+text = "MENU_PRACTICE"
+
+[node name="BrowseButton" type="Button" parent="Center/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_type_variation = &"ButtonPink"
+theme_override_font_sizes/font_size = 30
+text = "MENU_BROWSE_LOBBIES"
+
+[node name="BottomRow" type="HBoxContainer" parent="Center/VBox/Buttons"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="WardrobeButton" type="Button" parent="Center/VBox/Buttons/BottomRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ButtonPink"
+text = "MENU_WARDROBE"
+
+[node name="SettingsButton" type="Button" parent="Center/VBox/Buttons/BottomRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "MENU_SETTINGS"
+
+[node name="QuitButton" type="Button" parent="Center/VBox/Buttons/BottomRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ButtonRed"
+text = "MENU_QUIT"
+
+[node name="SteamStatusLabel" type="Label" parent="Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"ChipLabel"
+text = "STEAM_UNAVAILABLE"
+horizontal_alignment = 1
+
+[node name="LocalTestBox" type="PanelContainer" parent="Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"CardPanel"
+
+[node name="VBox" type="VBoxContainer" parent="Center/VBox/LocalTestBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="Center/VBox/LocalTestBox/VBox"]
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "MENU_LOCAL_TEST"
+horizontal_alignment = 1
+
+[node name="Fields" type="HBoxContainer" parent="Center/VBox/LocalTestBox/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AddressEdit" type="LineEdit" parent="Center/VBox/LocalTestBox/VBox/Fields"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "127.0.0.1"
+placeholder_text = "MENU_ADDRESS"
+
+[node name="LocalPasswordEdit" type="LineEdit" parent="Center/VBox/LocalTestBox/VBox/Fields"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "CREATE_PASSWORD"
+secret = true
+
+[node name="Buttons" type="HBoxContainer" parent="Center/VBox/LocalTestBox/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HostLocalButton" type="Button" parent="Center/VBox/LocalTestBox/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "MENU_HOST_LOCAL"
+
+[node name="JoinLocalButton" type="Button" parent="Center/VBox/LocalTestBox/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "MENU_JOIN_LOCAL"
+
+[node name="PracticePanel" parent="." instance=ExtResource("6_practice")]
+layout_mode = 1
+
+[node name="CreateLobbyPanel" parent="." instance=ExtResource("3_create")]
+layout_mode = 1
+
+[node name="LobbyBrowser" parent="." instance=ExtResource("4_browser")]
+layout_mode = 1
+
+[node name="SettingsMenu" parent="." instance=ExtResource("5_settings")]
+layout_mode = 1

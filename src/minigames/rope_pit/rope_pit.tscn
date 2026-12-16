@@ -1,0 +1,130 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/minigames/rope_pit/rope_pit.gd" id="1_game"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/jump.ogg" id="2_jump"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/fall.ogg" id="3_fall"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/coin.ogg" id="4_coin"]
+[ext_resource type="Script" path="res://src/minigames/rope_pit/rope_pit_scenery.gd" id="5_scenery"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
+sky_top_color = Color(0.35, 0.6, 0.95, 1)
+sky_horizon_color = Color(0.8, 0.9, 1, 1)
+ground_bottom_color = Color(0.2, 0.3, 0.25, 1)
+ground_horizon_color = Color(0.8, 0.9, 1, 1)
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMat")
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+tonemap_mode = 2
+glow_enabled = true
+
+
+[sub_resource type="SceneReplicationConfig" id="Replication_knot"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[node name="RopePit" type="Node3D"]
+script = ExtResource("1_game")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, -0.75, 0.433013, 0, 10, 0)
+light_color = Color(1, 0.97, 0.92, 1)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+fov = 50.0
+current = true
+
+[node name="Scenery" type="Node3D" parent="."]
+script = ExtResource("5_scenery")
+
+[node name="Knot" type="Node3D" parent="."]
+
+[node name="KnotSynchronizer" type="MultiplayerSynchronizer" parent="Knot"]
+replication_config = SubResource("Replication_knot")
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Pullers" type="Node3D" parent="."]
+
+[node name="PullerSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("res://src/minigames/rope_pit/puller/rope_puller.tscn")
+spawn_path = NodePath("../Pullers")
+
+[node name="YankSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_jump")
+volume_db = -4.0
+pitch_scale = 0.8
+max_polyphony = 4
+bus = &"SFX"
+
+[node name="FallSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_fall")
+bus = &"SFX"
+
+[node name="AlertSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_coin")
+pitch_scale = 0.7
+bus = &"SFX"
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TimerCard" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+offset_left = 36.0
+offset_top = 30.0
+offset_right = 236.0
+offset_bottom = 140.0
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="HUD/TimerCard"]
+layout_mode = 2
+theme_override_constants/separation = -6
+
+[node name="TimerLabel" type="Label" parent="HUD/TimerCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+horizontal_alignment = 1
+auto_translate_mode = 2
+
+[node name="TimerCaption" type="Label" parent="HUD/TimerCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+horizontal_alignment = 1
+auto_translate_mode = 2
+
+[node name="FeedLabel" type="Label" parent="HUD"]
+unique_name_in_owner = true
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 100.0
+offset_bottom = 156.0
+grow_horizontal = 2
+theme_type_variation = &"HeaderMedium"
+horizontal_alignment = 1
+vertical_alignment = 1
+auto_translate_mode = 2
+
+[node name="CardsRow" type="HBoxContainer" parent="HUD"]
+unique_name_in_owner = true
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -140.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 1

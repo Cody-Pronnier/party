@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MinigameDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/minigames/minigame_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"echo_loop"
+title_key = "ECHO_TITLE"
+description_key = "ECHO_DESCRIPTION"
+controls_key = "ECHO_CONTROLS"
+scene_path = "res://src/minigames/echo_loop/echo_loop.tscn"
+min_players = 2

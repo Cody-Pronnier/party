@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MinigameDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/minigames/minigame_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"paint_hop"
+title_key = "PAINT_TITLE"
+description_key = "PAINT_DESCRIPTION"
+controls_key = "PAINT_CONTROLS"
+scene_path = "res://src/minigames/paint_hop/paint_hop.tscn"
+min_players = 2

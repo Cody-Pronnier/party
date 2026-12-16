@@ -1,0 +1,173 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/minigames/rising_tide/rising_tide.gd" id="1_game"]
+[ext_resource type="Script" path="res://src/minigames/rising_tide/tide_tower.gd" id="2_tower"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/jump.ogg" id="3_jump"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/impact.ogg" id="4_hit"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/fall.ogg" id="5_splash"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/coin.ogg" id="6_alert"]
+[ext_resource type="Shader" path="res://src/minigames/rising_tide/water_foam.gdshader" id="7_foam"]
+[ext_resource type="Script" path="res://src/minigames/rising_tide/tide_gauge.gd" id="8_gauge"]
+[ext_resource type="Script" path="res://src/minigames/rising_tide/environment/rising_tide_scenery.gd" id="9_scenery"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
+sky_top_color = Color(0.32, 0.5, 0.92, 1)
+sky_horizon_color = Color(0.78, 0.86, 1, 1)
+ground_bottom_color = Color(0.1, 0.3, 0.5, 1)
+ground_horizon_color = Color(0.78, 0.86, 1, 1)
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMat")
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="WaterMat"]
+transparency = 1
+albedo_color = Color(0.15, 0.52, 0.88, 0.62)
+metallic = 0.2
+roughness = 0.1
+
+[sub_resource type="BoxMesh" id="WaterBody"]
+material = SubResource("WaterMat")
+size = Vector3(70, 80, 5)
+
+[sub_resource type="ShaderMaterial" id="FoamMat"]
+render_priority = 1
+shader = ExtResource("7_foam")
+
+[sub_resource type="QuadMesh" id="Foam"]
+material = SubResource("FoamMat")
+size = Vector2(70, 0.9)
+
+[node name="RisingTide" type="Node3D"]
+script = ExtResource("1_game")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.25, 0.433013, 0, 0.866025, 0.5, -0.5, -0.433013, 0.75, 0, 10, 0)
+light_color = Color(1, 0.97, 0.9, 1)
+shadow_enabled = true
+directional_shadow_max_distance = 60.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+fov = 50.0
+current = true
+
+[node name="Scenery" type="Node3D" parent="."]
+script = ExtResource("9_scenery")
+
+[node name="Tower" type="Node3D" parent="."]
+script = ExtResource("2_tower")
+
+[node name="Water" type="Node3D" parent="."]
+
+[node name="Body" type="MeshInstance3D" parent="Water"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -40, 0)
+cast_shadow = 0
+mesh = SubResource("WaterBody")
+
+[node name="Foam" type="MeshInstance3D" parent="Water"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 2.52)
+cast_shadow = 0
+mesh = SubResource("Foam")
+
+[node name="Climbers" type="Node3D" parent="."]
+
+[node name="ClimberSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("res://src/minigames/rising_tide/climber/tide_climber.tscn")
+spawn_path = NodePath("../Climbers")
+
+[node name="JumpSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_jump")
+volume_db = -6.0
+bus = &"SFX"
+
+[node name="StompSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_hit")
+max_polyphony = 3
+bus = &"SFX"
+
+[node name="SplashSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_splash")
+bus = &"SFX"
+
+[node name="AlertSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_alert")
+pitch_scale = 0.8
+bus = &"SFX"
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="HeightCard" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+offset_left = 40.0
+offset_top = 30.0
+offset_right = 330.0
+offset_bottom = 170.0
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="HUD/HeightCard"]
+layout_mode = 2
+alignment = 1
+
+[node name="HeightLabel" type="Label" parent="HUD/HeightCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+text = "0 m"
+horizontal_alignment = 1
+auto_translate_mode = 2
+
+[node name="GapLabel" type="Label" parent="HUD/HeightCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+horizontal_alignment = 1
+auto_translate_mode = 2
+
+[node name="FeedLabel" type="Label" parent="HUD"]
+unique_name_in_owner = true
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 128.0
+offset_bottom = 208.0
+grow_horizontal = 2
+theme_type_variation = &"HeaderLarge"
+horizontal_alignment = 1
+vertical_alignment = 1
+auto_translate_mode = 2
+
+[node name="Gauge" type="Control" parent="HUD"]
+unique_name_in_owner = true
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = 180.0
+offset_right = -50.0
+offset_bottom = -180.0
+grow_horizontal = 0
+mouse_filter = 2
+script = ExtResource("8_gauge")
+
+[node name="CardsRow" type="HBoxContainer" parent="HUD"]
+unique_name_in_owner = true
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -130.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 1

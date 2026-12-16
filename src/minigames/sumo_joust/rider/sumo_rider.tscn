@@ -1,0 +1,112 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/minigames/sumo_joust/rider/sumo_rider.gd" id="1_rider"]
+[ext_resource type="Script" path="res://src/core/state_machine/state_machine.gd" id="2_sm"]
+[ext_resource type="Script" path="res://src/minigames/sumo_joust/rider/states/rider_move_state.gd" id="3_move"]
+[ext_resource type="Script" path="res://src/minigames/sumo_joust/rider/states/rider_dash_state.gd" id="4_dash"]
+[ext_resource type="Script" path="res://src/minigames/sumo_joust/rider/states/rider_stunned_state.gd" id="5_stun"]
+[ext_resource type="Script" path="res://src/minigames/sumo_joust/rider/states/rider_eliminated_state.gd" id="6_elim"]
+[ext_resource type="Script" path="res://src/minigames/common/player_input.gd" id="7_input"]
+[ext_resource type="Script" path="res://src/minigames/common/character_model.gd" id="8_soldier"]
+[ext_resource type="PackedScene" path="res://assets/models/mini_arena/weapon-spear.glb" id="9_spear"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/jump.ogg" id="10_dash"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/impact.ogg" id="11_hit"]
+[ext_resource type="Script" path="res://src/minigames/sumo_joust/rider/polar_bear.gd" id="12_bear"]
+
+[sub_resource type="CylinderShape3D" id="Shape_body"]
+height = 1.6
+radius = 0.7
+
+[sub_resource type="TorusMesh" id="Mesh_ring"]
+inner_radius = 0.85
+outer_radius = 1.0
+
+[sub_resource type="SceneReplicationConfig" id="Replication_state"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath("Visual:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:is_eliminated")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath(".:is_dashing")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+
+[sub_resource type="SceneReplicationConfig" id="Replication_input"]
+properties/0/path = NodePath(".:move_direction")
+properties/0/spawn = false
+properties/0/replication_mode = 1
+
+[node name="SumoRider" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_rider")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Shape_body")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Bear" type="Node3D" parent="Visual"]
+script = ExtResource("12_bear")
+
+[node name="Soldier" type="Node3D" parent="Visual"]
+script = ExtResource("8_soldier")
+transform = Transform3D(-1.3, 0, 0, 0, 1.3, 0, 0, 0, -1.3, 0, 1.03, 0.1)
+
+[node name="Spear" parent="Visual" instance=ExtResource("9_spear")]
+transform = Transform3D(2, 0, 0, 0, 0, 2, 0, -2, 0, 0.42, 1.5, 0.25)
+
+[node name="Ring" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_ring")
+
+[node name="NameLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0)
+pixel_size = 0.012
+billboard = 1
+no_depth_test = true
+font_size = 40
+outline_size = 12
+auto_translate_mode = 2
+
+[node name="DashSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("10_dash")
+unit_size = 25.0
+bus = &"SFX"
+
+[node name="HitSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("11_hit")
+unit_size = 25.0
+bus = &"SFX"
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_sm")
+initial_state = NodePath("Move")
+auto_process = false
+
+[node name="Move" type="Node" parent="StateMachine"]
+script = ExtResource("3_move")
+
+[node name="Dash" type="Node" parent="StateMachine"]
+script = ExtResource("4_dash")
+
+[node name="Stunned" type="Node" parent="StateMachine"]
+script = ExtResource("5_stun")
+
+[node name="Eliminated" type="Node" parent="StateMachine"]
+script = ExtResource("6_elim")
+
+[node name="Input" type="Node" parent="."]
+script = ExtResource("7_input")
+
+[node name="InputSynchronizer" type="MultiplayerSynchronizer" parent="Input"]
+replication_config = SubResource("Replication_input")
+
+[node name="StateSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("Replication_state")

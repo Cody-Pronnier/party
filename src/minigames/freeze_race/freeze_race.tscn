@@ -1,0 +1,266 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/minigames/freeze_race/freeze_race.gd" id="1_game"]
+[ext_resource type="Script" path="res://src/core/state_machine/state_machine.gd" id="2_sm"]
+[ext_resource type="Script" path="res://src/minigames/freeze_race/phases/freeze_idle_state.gd" id="3_idle"]
+[ext_resource type="Script" path="res://src/minigames/freeze_race/phases/freeze_counting_state.gd" id="4_count"]
+[ext_resource type="Script" path="res://src/minigames/freeze_race/phases/freeze_watching_state.gd" id="5_watch"]
+[ext_resource type="PackedScene" path="res://assets/models/mini_arena/statue.glb" id="6_statue"]
+[ext_resource type="PackedScene" path="res://assets/models/mini_arena/tree.glb" id="7_tree"]
+[ext_resource type="PackedScene" path="res://assets/models/mini_arena/column.glb" id="8_column"]
+[ext_resource type="PackedScene" path="res://assets/models/mini_arena/banner.glb" id="9_banner"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/coin.ogg" id="10_coin"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/impact.ogg" id="11_impact"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/fall.ogg" id="12_fall"]
+[ext_resource type="Script" path="res://src/minigames/freeze_race/environment/freeze_race_scenery.gd" id="13_scenery"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
+sky_top_color = Color(0.32, 0.58, 0.95, 1)
+sky_horizon_color = Color(0.85, 0.9, 0.98, 1)
+ground_bottom_color = Color(0.3, 0.5, 0.25, 1)
+ground_horizon_color = Color(0.85, 0.9, 0.98, 1)
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMat")
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+tonemap_mode = 2
+glow_enabled = true
+fog_enabled = true
+fog_light_color = Color(0.85, 0.9, 0.98, 1)
+fog_density = 0.004
+fog_sky_affect = 0.0
+
+[sub_resource type="StandardMaterial3D" id="GrassMat"]
+albedo_color = Color(0.42, 0.72, 0.32, 1)
+roughness = 0.9
+
+[sub_resource type="PlaneMesh" id="Grass"]
+material = SubResource("GrassMat")
+size = Vector2(160, 160)
+
+[sub_resource type="StandardMaterial3D" id="TrackMat"]
+albedo_color = Color(0.86, 0.62, 0.42, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="Track"]
+material = SubResource("TrackMat")
+size = Vector3(19, 0.04, 34)
+
+[sub_resource type="StandardMaterial3D" id="LineMat"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="Line"]
+material = SubResource("LineMat")
+size = Vector3(19, 0.05, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="FinishMat"]
+albedo_color = Color(1, 0.85, 0.3, 1)
+emission_enabled = true
+emission = Color(1, 0.75, 0.2, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="BoxMesh" id="Finish"]
+material = SubResource("FinishMat")
+size = Vector3(19, 0.06, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="PlinthMat"]
+albedo_color = Color(0.92, 0.88, 0.8, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="Plinth"]
+material = SubResource("PlinthMat")
+top_radius = 3.0
+bottom_radius = 3.5
+height = 1.0
+radial_segments = 8
+rings = 1
+
+[node name="FreezeRace" type="Node3D"]
+script = ExtResource("1_game")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.25, 0.433013, 0, 0.866025, 0.5, -0.5, -0.433013, 0.75, 0, 10, 0)
+light_color = Color(1, 0.96, 0.88, 1)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.8, 0.6, 0, -0.6, 0.8, 0, 8, 22)
+fov = 55.0
+current = true
+
+[node name="Phases" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_sm")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="Phases"]
+script = ExtResource("3_idle")
+
+[node name="Counting" type="Node" parent="Phases"]
+script = ExtResource("4_count")
+
+[node name="Watching" type="Node" parent="Phases"]
+script = ExtResource("5_watch")
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = SubResource("Grass")
+
+[node name="Track" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -1)
+mesh = SubResource("Track")
+
+[node name="StartLine" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 13.8)
+mesh = SubResource("Line")
+
+[node name="FinishLine" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -15.2)
+mesh = SubResource("Finish")
+
+[node name="Plinth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -19)
+mesh = SubResource("Plinth")
+
+[node name="Statue" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -19)
+
+[node name="Model" parent="Statue" instance=ExtResource("6_statue")]
+transform = Transform3D(7, 0, 0, 0, 7, 0, 0, 0, 7, 0, 0, 0)
+
+[node name="Scenery" type="Node3D" parent="."]
+script = ExtResource("13_scenery")
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="TreeL1" parent="Decor" instance=ExtResource("7_tree")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -13, 0, 8)
+
+[node name="TreeL2" parent="Decor" instance=ExtResource("7_tree")]
+transform = Transform3D(2.1213, 0, 2.1213, 0, 3.4, 0, -2.1213, 0, 2.1213, -14, 0, -4)
+
+[node name="TreeL3" parent="Decor" instance=ExtResource("7_tree")]
+transform = Transform3D(3.2, 0, 0, 0, 3.2, 0, 0, 0, 3.2, -12.5, 0, -16)
+
+[node name="TreeR1" parent="Decor" instance=ExtResource("7_tree")]
+transform = Transform3D(2.5981, 0, -1.5, 0, 3, 0, 1.5, 0, 2.5981, 13.5, 0, 4)
+
+[node name="TreeR2" parent="Decor" instance=ExtResource("7_tree")]
+transform = Transform3D(3.4, 0, 0, 0, 3.4, 0, 0, 0, 3.4, 14, 0, -10)
+
+[node name="TreeR3" parent="Decor" instance=ExtResource("7_tree")]
+transform = Transform3D(2.8, 0, 0, 0, 2.8, 0, 0, 0, 2.8, 12.5, 0, 15)
+
+[node name="TreeBack1" parent="Decor" instance=ExtResource("7_tree")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, -8, 0, -27)
+
+[node name="TreeBack2" parent="Decor" instance=ExtResource("7_tree")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 9, 0, -28)
+
+[node name="ColumnL" parent="Decor" instance=ExtResource("8_column")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -10.5, 0, -15.2)
+
+[node name="ColumnR" parent="Decor" instance=ExtResource("8_column")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 10.5, 0, -15.2)
+
+[node name="BannerL" parent="Decor" instance=ExtResource("9_banner")]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, -10.5, 0, 13.8)
+
+[node name="BannerR" parent="Decor" instance=ExtResource("9_banner")]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 10.5, 0, 13.8)
+
+[node name="Runners" type="Node3D" parent="."]
+
+[node name="RunnerSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("res://src/minigames/freeze_race/runner/freeze_runner.tscn")
+spawn_path = NodePath("../Runners")
+
+[node name="CountSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_coin")
+volume_db = -4.0
+bus = &"SFX"
+
+[node name="TurnSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_impact")
+pitch_scale = 0.6
+bus = &"SFX"
+
+[node name="CaughtSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_fall")
+bus = &"SFX"
+
+[node name="KeySound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_coin")
+volume_db = -6.0
+bus = &"SFX"
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TopBar" type="VBoxContainer" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 40.0
+offset_top = 130.0
+offset_right = -40.0
+offset_bottom = 320.0
+grow_horizontal = 2
+alignment = 0
+
+[node name="TimerLabel" type="Label" parent="HUD/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "75"
+horizontal_alignment = 1
+auto_translate_mode = 2
+
+[node name="CountLabel" type="Label" parent="HUD/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+horizontal_alignment = 1
+auto_translate_mode = 2
+
+[node name="FeedLabel" type="Label" parent="HUD/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+horizontal_alignment = 1
+auto_translate_mode = 2
+
+[node name="ComboPanel" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -210.0
+offset_right = 200.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"CardPanel"
+
+[node name="VBox" type="VBoxContainer" parent="HUD/ComboPanel"]
+layout_mode = 2
+alignment = 1
+
+[node name="ComboHint" type="Label" parent="HUD/ComboPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+horizontal_alignment = 1
+auto_translate_mode = 2
+
+[node name="ComboKeys" type="HBoxContainer" parent="HUD/ComboPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1

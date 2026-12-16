@@ -1,0 +1,227 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/lobby_room/lobby_room.gd" id="1_room"]
+[ext_resource type="Shader" path="res://src/ui/common/menu_background.gdshader" id="2_bg"]
+[ext_resource type="PackedScene" path="res://src/ui/settings/settings_menu.tscn" id="3_settings"]
+[ext_resource type="Script" path="res://src/ui/common/menu_confetti.gd" id="4_confetti"]
+
+[sub_resource type="ShaderMaterial" id="BgMaterial"]
+shader = ExtResource("2_bg")
+shader_parameter/center = Vector2(0.5, 0.15)
+
+[node name="LobbyRoom" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_room")
+
+[node name="Background" type="ColorRect" parent="."]
+material = SubResource("BgMaterial")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Confetti" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_confetti")
+count = 14
+
+[node name="Margin" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 44
+theme_override_constants/margin_right = 80
+theme_override_constants/margin_bottom = 50
+
+[node name="VBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Header" type="VBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LobbyNameLabel" type="Label" parent="Margin/VBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"TitleLabel"
+theme_override_constants/outline_size = 18
+theme_override_constants/shadow_offset_y = 8
+theme_override_constants/shadow_outline_size = 18
+theme_override_font_sizes/font_size = 84
+text = "Lobby"
+auto_translate_mode = 2
+
+[node name="InfoChips" type="HBoxContainer" parent="Margin/VBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Body" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 28
+
+[node name="PlayersPanel" type="PanelContainer" parent="Margin/VBox/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="VBox" type="VBoxContainer" parent="Margin/VBox/Body/PlayersPanel"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Margin/VBox/Body/PlayersPanel/VBox"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"RibbonLabel"
+text = "ROOM_PLAYERS"
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/VBox/Body/PlayersPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="PlayerList" type="GridContainer" parent="Margin/VBox/Body/PlayersPanel/VBox/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+columns = 2
+
+[node name="RulesPanel" type="PanelContainer" parent="Margin/VBox/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/VBox/Body/RulesPanel"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="VBox" type="VBoxContainer" parent="Margin/VBox/Body/RulesPanel/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Margin/VBox/Body/RulesPanel/Scroll/VBox"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"RibbonLabel"
+text = "ROOM_HOW_TO_PLAY"
+
+[node name="Rules" type="Label" parent="Margin/VBox/Body/RulesPanel/Scroll/VBox"]
+layout_mode = 2
+text = "ROOM_RULES"
+autowrap_mode = 3
+
+[node name="MinigamesTitle" type="Label" parent="Margin/VBox/Body/RulesPanel/Scroll/VBox"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"RibbonLabel"
+text = "ROOM_MINIGAMES"
+
+[node name="MinigameChips" type="HFlowContainer" parent="Margin/VBox/Body/RulesPanel/Scroll/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[node name="HintLabel" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"BubbleLabel"
+text = "..."
+horizontal_alignment = 1
+auto_translate_mode = 2
+
+[node name="Footer" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="LeaveButton" type="Button" parent="Margin/VBox/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"ButtonRed"
+text = "ROOM_LEAVE"
+
+[node name="SettingsButton" type="Button" parent="Margin/VBox/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+text = "MENU_SETTINGS"
+
+[node name="WardrobeButton" type="Button" parent="Margin/VBox/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"ButtonPink"
+text = "MENU_WARDROBE"
+
+[node name="Spacer" type="Control" parent="Margin/VBox/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MinigameOption" type="OptionButton" parent="Margin/VBox/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "ROOM_MINIGAME_TOOLTIP"
+
+[node name="BotControls" type="HBoxContainer" parent="Margin/VBox/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 10
+
+[node name="BotDifficultyOption" type="OptionButton" parent="Margin/VBox/Footer/BotControls"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="AddBotButton" type="Button" parent="Margin/VBox/Footer/BotControls"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ButtonOrange"
+text = "ROOM_ADD_BOT"
+
+[node name="InviteButton" type="Button" parent="Margin/VBox/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"ButtonPink"
+text = "ROOM_INVITE"
+
+[node name="ReadyButton" type="Button" parent="Margin/VBox/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"ButtonCyan"
+text = "ROOM_READY_BUTTON"
+toggle_mode = true
+
+[node name="StartButton" type="Button" parent="Margin/VBox/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"ButtonBig"
+text = "ROOM_START"
+
+[node name="SettingsMenu" parent="." instance=ExtResource("3_settings")]
+layout_mode = 1

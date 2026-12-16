@@ -1,0 +1,97 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/minigames/echo_loop/runner/echo_runner.gd" id="1_runner"]
+[ext_resource type="Script" path="res://src/minigames/common/player_input.gd" id="2_input"]
+[ext_resource type="Script" path="res://src/minigames/common/character_model.gd" id="3_soldier"]
+[ext_resource type="Script" path="res://src/core/state_machine/state_machine.gd" id="4_sm"]
+[ext_resource type="Script" path="res://src/minigames/echo_loop/runner/states/echo_move_state.gd" id="5_move"]
+[ext_resource type="Script" path="res://src/minigames/echo_loop/runner/states/echo_out_state.gd" id="6_out"]
+[ext_resource type="Script" path="res://src/minigames/echo_loop/runner/states/echo_dash_state.gd" id="7_dash"]
+
+[sub_resource type="TorusMesh" id="Mesh_marker"]
+inner_radius = 0.3
+outer_radius = 0.42
+
+[sub_resource type="CylinderMesh" id="Mesh_arrow"]
+top_radius = 0.28
+bottom_radius = 0.0
+height = 0.45
+radial_segments = 4
+rings = 1
+
+[sub_resource type="SceneReplicationConfig" id="Replication_state"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:facing")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath(".:moving")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath(".:is_out")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath(".:dashing")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+properties/5/path = NodePath(".:dash_ready")
+properties/5/spawn = true
+properties/5/replication_mode = 2
+
+[sub_resource type="SceneReplicationConfig" id="Replication_input"]
+properties/0/path = NodePath(".:move_direction")
+properties/0/spawn = false
+properties/0/replication_mode = 1
+
+[node name="EchoRunner" type="Node3D"]
+script = ExtResource("1_runner")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Soldier" type="Node3D" parent="Visual"]
+script = ExtResource("3_soldier")
+transform = Transform3D(-1.3, 0, 0, 0, 1.3, 0, 0, 0, -1.3, 0, 0, 0)
+
+[node name="Marker" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_marker")
+
+[node name="NameLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
+pixel_size = 0.01
+billboard = 1
+no_depth_test = true
+font_size = 40
+outline_size = 12
+auto_translate_mode = 2
+
+[node name="YouArrow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+visible = false
+cast_shadow = 0
+mesh = SubResource("Mesh_arrow")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("4_sm")
+initial_state = NodePath("Move")
+auto_process = false
+
+[node name="Move" type="Node" parent="StateMachine"]
+script = ExtResource("5_move")
+
+[node name="Dash" type="Node" parent="StateMachine"]
+script = ExtResource("7_dash")
+
+[node name="Out" type="Node" parent="StateMachine"]
+script = ExtResource("6_out")
+
+[node name="Input" type="Node" parent="."]
+script = ExtResource("2_input")
+
+[node name="InputSynchronizer" type="MultiplayerSynchronizer" parent="Input"]
+replication_config = SubResource("Replication_input")
+
+[node name="StateSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("Replication_state")

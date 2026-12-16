@@ -1,0 +1,193 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/minigames/spin_sweeper/spin_sweeper.gd" id="1_game"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/jump.ogg" id="3_jump"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/impact.ogg" id="4_hit"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/fall.ogg" id="5_splash"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/coin.ogg" id="6_alert"]
+[ext_resource type="Script" path="res://src/minigames/spin_sweeper/environment/spin_sweeper_scenery.gd" id="7_scenery"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
+sky_top_color = Color(0.3, 0.55, 0.95, 1)
+sky_horizon_color = Color(0.75, 0.88, 1, 1)
+ground_bottom_color = Color(0.1, 0.3, 0.5, 1)
+ground_horizon_color = Color(0.75, 0.88, 1, 1)
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMat")
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="PlatformMat"]
+albedo_color = Color(0.93, 0.92, 0.88, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="Platform"]
+material = SubResource("PlatformMat")
+top_radius = 7.2
+bottom_radius = 6.6
+height = 1.2
+radial_segments = 64
+
+[sub_resource type="StandardMaterial3D" id="RimMat"]
+albedo_color = Color(0.95, 0.3, 0.35, 1)
+roughness = 0.5
+
+[sub_resource type="TorusMesh" id="Rim"]
+material = SubResource("RimMat")
+inner_radius = 7.0
+outer_radius = 7.45
+rings = 64
+
+[sub_resource type="StandardMaterial3D" id="TrackMat"]
+albedo_color = Color(0.4, 0.75, 0.95, 1)
+roughness = 0.7
+
+[sub_resource type="TorusMesh" id="Track"]
+material = SubResource("TrackMat")
+inner_radius = 4.7
+outer_radius = 6.3
+rings = 64
+
+[sub_resource type="StandardMaterial3D" id="PillarMat"]
+albedo_color = Color(1, 0.8, 0.25, 1)
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="Pillar"]
+material = SubResource("PillarMat")
+top_radius = 0.75
+bottom_radius = 0.9
+height = 1.9
+
+[sub_resource type="StandardMaterial3D" id="HubMat"]
+albedo_color = Color(0.25, 0.25, 0.35, 1)
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="Hub"]
+material = SubResource("HubMat")
+top_radius = 0.95
+bottom_radius = 0.95
+height = 0.35
+
+[node name="SpinSweeper" type="Node3D"]
+script = ExtResource("1_game")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 10, 0)
+light_color = Color(1, 0.97, 0.9, 1)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+fov = 55.0
+current = true
+
+[node name="Scenery" type="Node3D" parent="."]
+script = ExtResource("7_scenery")
+
+[node name="Platform" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+mesh = SubResource("Platform")
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 0, -0.02, 0)
+mesh = SubResource("Rim")
+
+[node name="Track" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.02, 0, 0, 0, 1, 0, 0.005, 0)
+mesh = SubResource("Track")
+
+[node name="Pillar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+mesh = SubResource("Pillar")
+
+[node name="Pivot" type="Node3D" parent="."]
+
+[node name="Hub" type="MeshInstance3D" parent="Pivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
+mesh = SubResource("Hub")
+
+[node name="Jumpers" type="Node3D" parent="."]
+
+[node name="JumperSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("res://src/minigames/spin_sweeper/jumper/sweep_jumper.tscn")
+spawn_path = NodePath("../Jumpers")
+
+[node name="JumpSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_jump")
+volume_db = -4.0
+bus = &"SFX"
+
+[node name="HitSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_hit")
+bus = &"SFX"
+
+[node name="BumpSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_hit")
+max_polyphony = 3
+bus = &"SFX"
+
+[node name="SplashSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_splash")
+bus = &"SFX"
+
+[node name="AlertSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_alert")
+pitch_scale = 0.8
+bus = &"SFX"
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TopBar" type="VBoxContainer" parent="HUD"]
+offset_left = 40.0
+offset_top = 30.0
+offset_right = 360.0
+offset_bottom = 140.0
+mouse_filter = 2
+
+[node name="TimerLabel" type="Label" parent="HUD/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+horizontal_alignment = 1
+auto_translate_mode = 2
+
+[node name="SpeedLabel" type="Label" parent="HUD/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+horizontal_alignment = 1
+auto_translate_mode = 2
+
+[node name="FeedLabel" type="Label" parent="HUD"]
+unique_name_in_owner = true
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 128.0
+offset_bottom = 208.0
+grow_horizontal = 2
+theme_type_variation = &"HeaderLarge"
+horizontal_alignment = 1
+vertical_alignment = 1
+auto_translate_mode = 2
+
+[node name="LivesRow" type="HBoxContainer" parent="HUD"]
+unique_name_in_owner = true
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -130.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 1

@@ -1,0 +1,285 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/minigames/sumo_joust/sumo_joust.gd" id="1_game"]
+[ext_resource type="Script" path="res://src/minigames/sumo_joust/shrinking_arena.gd" id="2_arena"]
+[ext_resource type="PackedScene" path="res://src/minigames/sumo_joust/rider/sumo_rider.tscn" id="3_rider"]
+[ext_resource type="Shader" path="res://src/minigames/sumo_joust/environment/sea.gdshader" id="4_sea"]
+[ext_resource type="Shader" path="res://src/minigames/sumo_joust/environment/ice.gdshader" id="12_ice"]
+[ext_resource type="PackedScene" path="res://assets/models/platformer/cloud.glb" id="5_cloud"]
+[ext_resource type="PackedScene" path="res://assets/models/mini_arena/column.glb" id="7_column"]
+[ext_resource type="PackedScene" path="res://assets/models/mini_arena/column-damaged.glb" id="8_column_damaged"]
+[ext_resource type="PackedScene" path="res://assets/models/mini_arena/banner.glb" id="9_banner"]
+[ext_resource type="PackedScene" path="res://assets/models/mini_arena/statue.glb" id="10_statue"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/fall.ogg" id="11_fall"]
+[ext_resource type="Script" path="res://src/minigames/sumo_joust/environment/sumo_joust_scenery.gd" id="13_scenery"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
+sky_top_color = Color(0.36, 0.58, 0.86, 1)
+sky_horizon_color = Color(0.84, 0.92, 0.98, 1)
+ground_bottom_color = Color(0.1, 0.3, 0.5, 1)
+ground_horizon_color = Color(0.84, 0.92, 0.98, 1)
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMat")
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+tonemap_mode = 2
+glow_enabled = true
+fog_enabled = true
+fog_light_color = Color(0.84, 0.92, 0.98, 1)
+fog_density = 0.0025
+fog_aerial_perspective = 0.2
+fog_sky_affect = 0.0
+
+[sub_resource type="CylinderShape3D" id="ArenaShape"]
+height = 1.0
+radius = 9.0
+
+[sub_resource type="StandardMaterial3D" id="IceTopMat"]
+albedo_color = Color(0.86, 0.94, 1, 1)
+roughness = 0.12
+clearcoat_enabled = true
+clearcoat_roughness = 0.05
+rim_enabled = true
+rim = 0.4
+rim_tint = 0.8
+
+[sub_resource type="StandardMaterial3D" id="IceDeepMat"]
+albedo_color = Color(0.36, 0.76, 0.92, 1)
+roughness = 0.25
+emission_enabled = true
+emission = Color(0.1, 0.4, 0.6, 1)
+emission_energy_multiplier = 0.3
+
+[sub_resource type="ShaderMaterial" id="IceMat"]
+render_priority = 0
+shader = ExtResource("12_ice")
+
+[sub_resource type="StandardMaterial3D" id="SnowMat"]
+albedo_color = Color(0.97, 0.99, 1, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="IceTop"]
+material = SubResource("IceMat")
+top_radius = 9.0
+bottom_radius = 8.6
+height = 1.0
+radial_segments = 28
+rings = 1
+
+[sub_resource type="CylinderMesh" id="IceUnderwater"]
+material = SubResource("IceDeepMat")
+top_radius = 8.6
+bottom_radius = 2.5
+height = 7.0
+radial_segments = 14
+rings = 2
+
+[sub_resource type="ShaderMaterial" id="SeaMat"]
+render_priority = 0
+shader = ExtResource("4_sea")
+
+[sub_resource type="PlaneMesh" id="Sea"]
+material = SubResource("SeaMat")
+size = Vector2(240, 240)
+subdivide_width = 160
+subdivide_depth = 160
+
+[sub_resource type="CylinderMesh" id="FloeLarge"]
+material = SubResource("SnowMat")
+top_radius = 3.2
+bottom_radius = 2.8
+height = 0.8
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="FloeSmall"]
+material = SubResource("IceMat")
+top_radius = 1.6
+bottom_radius = 1.3
+height = 0.5
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="BergPeak"]
+material = SubResource("SnowMat")
+top_radius = 0.8
+bottom_radius = 6.0
+height = 10.0
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="BergBlock"]
+material = SubResource("IceTopMat")
+top_radius = 3.5
+bottom_radius = 5.0
+height = 5.0
+radial_segments = 6
+rings = 1
+
+[node name="SumoJoust" type="Node3D"]
+script = ExtResource("1_game")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.25, 0.433013, 0, 0.866025, 0.5, -0.5, -0.433013, 0.75, 0, 10, 0)
+light_color = Color(1, 0.97, 0.92, 1)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.6247, 0.7809, 0, -0.7809, 0.6247, 0, 14, 11)
+fov = 55.0
+current = true
+
+[node name="Arena" type="StaticBody3D" parent="."]
+script = ExtResource("2_arena")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("ArenaShape")
+
+[node name="Visual" type="Node3D" parent="Arena"]
+
+[node name="IceTop" type="MeshInstance3D" parent="Arena/Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("IceTop")
+
+[node name="IceUnderwater" type="MeshInstance3D" parent="Arena/Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.5, 0)
+mesh = SubResource("IceUnderwater")
+
+[node name="Sea" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3, 0)
+mesh = SubResource("Sea")
+cast_shadow = 0
+
+[node name="Scenery" type="Node3D" parent="."]
+script = ExtResource("13_scenery")
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="FloeWest" type="MeshInstance3D" parent="Decor"]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, -17, -1.2, -6)
+mesh = SubResource("FloeLarge")
+
+[node name="ColumnW" parent="Decor" instance=ExtResource("7_column")]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, -18, -0.8, -7)
+
+[node name="ColumnW2" parent="Decor" instance=ExtResource("8_column_damaged")]
+transform = Transform3D(1.9053, 0, 1.1, 0, 2.2, 0, -1.1, 0, 1.9053, -15.8, -0.8, -5)
+
+[node name="FloeEast" type="MeshInstance3D" parent="Decor"]
+transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, 17, -1.2, -8)
+mesh = SubResource("FloeLarge")
+
+[node name="StatueE" parent="Decor" instance=ExtResource("10_statue")]
+transform = Transform3D(2.0785, 0, -1.2, 0, 2.4, 0, 1.2, 0, 2.0785, 17, -0.8, -8.5)
+
+[node name="BannerE" parent="Decor" instance=ExtResource("9_banner")]
+transform = Transform3D(1.1, 0, -1.9053, 0, 2.2, 0, 1.9053, 0, 1.1, 15.5, -0.8, -6.5)
+
+[node name="FloeSW" type="MeshInstance3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, -1.25, 7)
+mesh = SubResource("FloeSmall")
+
+[node name="FloeSE" type="MeshInstance3D" parent="Decor"]
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, 13.5, -1.25, 5)
+mesh = SubResource("FloeSmall")
+
+[node name="FloeN1" type="MeshInstance3D" parent="Decor"]
+transform = Transform3D(1.2, 0, 0, 0, 1, 0, 0, 0, 1.2, -6, -1.25, -16)
+mesh = SubResource("FloeSmall")
+
+[node name="FloeN2" type="MeshInstance3D" parent="Decor"]
+transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, 8, -1.25, -18)
+mesh = SubResource("FloeSmall")
+
+[node name="BergNorth" type="MeshInstance3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2.5, -45)
+mesh = SubResource("BergPeak")
+
+[node name="BergNorthBase" type="MeshInstance3D" parent="Decor"]
+transform = Transform3D(1.3, 0, 0, 0, 1, 0, 0, 0, 1.3, 2, 0.5, -42)
+mesh = SubResource("BergBlock")
+
+[node name="BergNorthWest" type="MeshInstance3D" parent="Decor"]
+transform = Transform3D(1.0392, 0, 0.6, 0, 1.6, 0, -0.6, 0, 1.0392, -36, 4, -38)
+mesh = SubResource("BergPeak")
+
+[node name="BergNorthEast" type="MeshInstance3D" parent="Decor"]
+transform = Transform3D(0.9192, 0, -0.9192, 0, 1.2, 0, 0.9192, 0, 0.9192, 34, 1.5, -34)
+mesh = SubResource("BergPeak")
+
+[node name="BergEast" type="MeshInstance3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0.5, -10)
+mesh = SubResource("BergBlock")
+
+[node name="BergWest" type="MeshInstance3D" parent="Decor"]
+transform = Transform3D(0.866, 0, 0.5, 0, 1.3, 0, -0.5, 0, 0.866, -40, 1, -14)
+mesh = SubResource("BergBlock")
+
+[node name="Clouds" type="Node3D" parent="."]
+
+[node name="SkyCloud1" parent="Clouds" instance=ExtResource("5_cloud")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -24, 10, -40)
+
+[node name="SkyCloud2" parent="Clouds" instance=ExtResource("5_cloud")]
+transform = Transform3D(4.5963, 0, 3.8567, 0, 6, 0, -3.8567, 0, 4.5963, 26, 12, -44)
+
+[node name="SkyCloud3" parent="Clouds" instance=ExtResource("5_cloud")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 2, 14, -55)
+
+[node name="FallSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_fall")
+bus = &"SFX"
+
+[node name="Riders" type="Node3D" parent="."]
+
+[node name="RiderSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("res://src/minigames/sumo_joust/rider/sumo_rider.tscn")
+spawn_path = NodePath("../Riders")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TopBar" type="HBoxContainer" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 40.0
+offset_top = 130.0
+offset_right = -40.0
+offset_bottom = 190.0
+grow_horizontal = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="AliveLabel" type="Label" parent="HUD/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "3"
+
+[node name="TimerLabel" type="Label" parent="HUD/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "90"
+auto_translate_mode = 2
+
+[node name="FeedLabel" type="Label" parent="HUD"]
+unique_name_in_owner = true
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -120.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"HeaderMedium"
+horizontal_alignment = 1
+auto_translate_mode = 2

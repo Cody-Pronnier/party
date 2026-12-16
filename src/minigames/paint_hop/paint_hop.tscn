@@ -1,0 +1,132 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/minigames/paint_hop/paint_hop.gd" id="1_game"]
+[ext_resource type="Script" path="res://src/minigames/paint_hop/paint_board.gd" id="2_board"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/jump.ogg" id="3_jump"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/fall.ogg" id="4_splash"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/coin.ogg" id="5_coin"]
+[ext_resource type="Script" path="res://src/minigames/paint_hop/environment/paint_hop_scenery.gd" id="6_scenery"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
+sky_top_color = Color(0.62, 0.74, 0.95, 1)
+sky_horizon_color = Color(1, 0.93, 0.84, 1)
+ground_bottom_color = Color(0.75, 0.62, 0.5, 1)
+ground_horizon_color = Color(1, 0.93, 0.84, 1)
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMat")
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="PaintHop" type="Node3D"]
+script = ExtResource("1_game")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, -0.75, 0.433013, 0, 10, 0)
+light_color = Color(1, 0.97, 0.92, 1)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+fov = 50.0
+current = true
+
+[node name="Scenery" type="Node3D" parent="."]
+script = ExtResource("6_scenery")
+
+[node name="Board" type="Node3D" parent="."]
+script = ExtResource("2_board")
+
+[node name="Pickups" type="Node3D" parent="."]
+
+[node name="Hoppers" type="Node3D" parent="."]
+
+[node name="HopperSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("res://src/minigames/paint_hop/hopper/paint_hopper.tscn")
+spawn_path = NodePath("../Hoppers")
+
+[node name="HopSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_jump")
+volume_db = -12.0
+bus = &"SFX"
+
+[node name="SplashSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_splash")
+max_polyphony = 3
+bus = &"SFX"
+
+[node name="BankSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_coin")
+bus = &"SFX"
+
+[node name="AlertSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_coin")
+volume_db = -4.0
+bus = &"SFX"
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TimerCard" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+offset_left = 36.0
+offset_top = 30.0
+offset_right = 176.0
+offset_bottom = 110.0
+mouse_filter = 2
+
+[node name="TimerLabel" type="Label" parent="HUD/TimerCard"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+horizontal_alignment = 1
+vertical_alignment = 1
+auto_translate_mode = 2
+
+[node name="SplashCard" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+offset_left = 36.0
+offset_top = 150.0
+offset_right = 330.0
+offset_bottom = 204.0
+mouse_filter = 2
+
+[node name="SplashLabel" type="Label" parent="HUD/SplashCard"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+horizontal_alignment = 1
+vertical_alignment = 1
+auto_translate_mode = 2
+
+[node name="FeedLabel" type="Label" parent="HUD"]
+unique_name_in_owner = true
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 100.0
+offset_bottom = 156.0
+grow_horizontal = 2
+theme_type_variation = &"HeaderMedium"
+horizontal_alignment = 1
+vertical_alignment = 1
+auto_translate_mode = 2
+
+[node name="ScoreRow" type="HBoxContainer" parent="HUD"]
+unique_name_in_owner = true
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -150.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 1

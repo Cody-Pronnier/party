@@ -1,0 +1,143 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/minigames/sky_golf/sky_golf.gd" id="1_game"]
+[ext_resource type="Script" path="res://src/minigames/sky_golf/golf_course.gd" id="2_course"]
+[ext_resource type="Script" path="res://src/minigames/sky_golf/environment/sky_golf_scenery.gd" id="3_scenery"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/fall.ogg" id="4_fall"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/coin.ogg" id="5_cup"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
+sky_top_color = Color(0.35, 0.4, 0.75, 1)
+sky_horizon_color = Color(1, 0.7, 0.55, 1)
+ground_bottom_color = Color(0.95, 0.75, 0.7, 1)
+ground_horizon_color = Color(1, 0.7, 0.55, 1)
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMat")
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.85, 0.74, 0.82, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 2
+glow_enabled = true
+fog_enabled = true
+fog_light_color = Color(1, 0.72, 0.62, 1)
+fog_density = 0.0035
+fog_sky_affect = 0.0
+
+[node name="SkyGolf" type="Node3D"]
+script = ExtResource("1_game")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.25, 0.433013, 0, 0.866025, 0.5, -0.5, -0.433013, 0.75, 0, 10, 0)
+light_color = Color(1, 0.85, 0.7, 1)
+light_energy = 1.35
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+fov = 50.0
+current = true
+
+[node name="Course" type="Node3D" parent="."]
+script = ExtResource("2_course")
+
+[node name="Scenery" type="Node3D" parent="."]
+script = ExtResource("3_scenery")
+
+[node name="Balls" type="Node3D" parent="."]
+
+[node name="BallSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("res://src/minigames/sky_golf/ball/golf_ball.tscn")
+spawn_path = NodePath("../Balls")
+
+[node name="FallSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_fall")
+bus = &"SFX"
+
+[node name="CupSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_cup")
+pitch_scale = 1.4
+bus = &"SFX"
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TopBar" type="VBoxContainer" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 40.0
+offset_top = 130.0
+offset_right = -40.0
+offset_bottom = 260.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="TimerLabel" type="Label" parent="HUD/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "100"
+horizontal_alignment = 1
+auto_translate_mode = 2
+
+[node name="FeedLabel" type="Label" parent="HUD/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+horizontal_alignment = 1
+auto_translate_mode = 2
+
+[node name="LocalPanel" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -360.0
+offset_top = -190.0
+offset_right = -30.0
+offset_bottom = -30.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"CardPanel"
+
+[node name="VBox" type="VBoxContainer" parent="HUD/LocalPanel"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="StatusLabel" type="Label" parent="HUD/LocalPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+horizontal_alignment = 1
+auto_translate_mode = 2
+
+[node name="PowerBar" type="ProgressBar" parent="HUD/LocalPanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+max_value = 1.0
+show_percentage = false
+
+[node name="StrokesLabel" type="Label" parent="HUD/LocalPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+auto_translate_mode = 2
+
+[node name="HintLabel" type="Label" parent="HUD/LocalPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 1, 1, 0.6)
+text = "GOLF_HINT"
+horizontal_alignment = 1
+autowrap_mode = 3

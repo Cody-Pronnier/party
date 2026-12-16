@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MinigameDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/minigames/minigame_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"rising_tide"
+title_key = "TIDE_TITLE"
+description_key = "TIDE_DESCRIPTION"
+controls_key = "TIDE_CONTROLS"
+scene_path = "res://src/minigames/rising_tide/rising_tide.tscn"
+min_players = 2

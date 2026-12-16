@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bq2q0gfbd1u0g"
+path="res://.godot/imported/arrow_crossbow.obj-4271a5c1a0356c221f5a7ac555f761b9.mesh"
+
+[deps]
+
+files=["res://.godot/imported/arrow_crossbow.obj-4271a5c1a0356c221f5a7ac555f761b9.mesh"]
+
+source_file="res://assets/models/KayKit_Adventurers_2.0_FREE/Assets/obj/arrow_crossbow.obj"
+dest_files=["res://.godot/imported/arrow_crossbow.obj-4271a5c1a0356c221f5a7ac555f761b9.mesh", "res://.godot/imported/arrow_crossbow.obj-4271a5c1a0356c221f5a7ac555f761b9.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

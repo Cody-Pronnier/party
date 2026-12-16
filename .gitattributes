@@ -1,0 +1,18 @@
+# Normalize EOL for all files that Git considers text files.
+* text=auto eol=lf
+
+# Binaries: never touch line endings or try to diff
+*.dll binary
+*.so binary
+*.dylib binary
+*.framework binary
+*.exe binary
+*.glb binary
+*.png binary
+*.jpg binary
+*.ogg binary
+*.wav binary
+*.mp3 binary
+*.ttf binary
+*.otf binary
+*.res binary

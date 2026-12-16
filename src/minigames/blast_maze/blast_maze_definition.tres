@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MinigameDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/minigames/minigame_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"blast_maze"
+title_key = "BLAST_TITLE"
+description_key = "BLAST_DESCRIPTION"
+controls_key = "BLAST_CONTROLS"
+scene_path = "res://src/minigames/blast_maze/blast_maze.tscn"
+min_players = 2

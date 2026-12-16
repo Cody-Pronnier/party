@@ -1,0 +1,94 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/minigames/pursuit_ring/pursuit_ring.gd" id="1_game"]
+[ext_resource type="Script" path="res://src/minigames/pursuit_ring/environment/pursuit_ring_scenery.gd" id="2_scenery"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/impact.ogg" id="3_impact"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/skid.ogg" id="4_skid"]
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.12, 0.07, 0.2, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.85, 0.75, 0.9, 1)
+ambient_light_energy = 0.7
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="PursuitRing" type="Node3D"]
+script = ExtResource("1_game")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.25, 0.433013, 0, 0.866025, 0.5, -0.5, -0.433013, 0.75, 0, 10, 0)
+light_color = Color(1, 0.93, 0.82, 1)
+light_energy = 0.8
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+fov = 50.0
+current = true
+
+[node name="Scenery" type="Node3D" parent="."]
+script = ExtResource("2_scenery")
+
+[node name="StartMarks" type="Node3D" parent="."]
+
+[node name="Runners" type="Node3D" parent="."]
+
+[node name="RunnerSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("res://src/minigames/pursuit_ring/runner/pursuit_runner.tscn")
+spawn_path = NodePath("../Runners")
+
+[node name="CatchSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_impact")
+bus = &"SFX"
+
+[node name="StumbleSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_skid")
+volume_db = -4.0
+bus = &"SFX"
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TopBar" type="VBoxContainer" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 40.0
+offset_top = 130.0
+offset_right = -40.0
+offset_bottom = 260.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="TimerLabel" type="Label" parent="HUD/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "60"
+horizontal_alignment = 1
+auto_translate_mode = 2
+
+[node name="FeedLabel" type="Label" parent="HUD/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+horizontal_alignment = 1
+auto_translate_mode = 2
+
+[node name="MashPanel" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -290.0
+offset_right = -30.0
+offset_bottom = -30.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"CardPanel"

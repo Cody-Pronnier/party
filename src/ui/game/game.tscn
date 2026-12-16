@@ -1,0 +1,131 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/game/game.gd" id="1_game"]
+[ext_resource type="PackedScene" path="res://src/ui/game/pause_menu.tscn" id="2_pause"]
+[ext_resource type="PackedScene" path="res://src/ui/settings/settings_menu.tscn" id="3_settings"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/coin.ogg" id="4_beep"]
+
+[node name="Game" type="Node"]
+script = ExtResource("1_game")
+
+[node name="World" type="Node3D" parent="."]
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Scoreboard" type="HBoxContainer" parent="UI"]
+unique_name_in_owner = true
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 20.0
+offset_bottom = 110.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="IntroPanel" type="CenterContainer" parent="UI"]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="UI/IntroPanel"]
+custom_minimum_size = Vector2(900, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="UI/IntroPanel/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="IntroRoundLabel" type="Label" parent="UI/IntroPanel/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "Round 1"
+horizontal_alignment = 1
+auto_translate_mode = 2
+
+[node name="IntroTitleLabel" type="Label" parent="UI/IntroPanel/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+text = ""
+horizontal_alignment = 1
+
+[node name="IntroDescriptionLabel" type="Label" parent="UI/IntroPanel/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="IntroControlsLabel" type="Label" parent="UI/IntroPanel/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="IntroReactionsLabel" type="Label" parent="UI/IntroPanel/Panel/VBox"]
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 0.55)
+text = "GAME_REACTIONS_HINT"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CountdownLabel" type="Label" parent="UI"]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"Huge"
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+auto_translate_mode = 2
+
+[node name="ResultPanel" type="CenterContainer" parent="UI"]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="UI/ResultPanel"]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="UI/ResultPanel/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="ResultLabel" type="Label" parent="UI/ResultPanel/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = ""
+horizontal_alignment = 1
+auto_translate_mode = 2
+autowrap_mode = 3
+
+[node name="PauseMenu" parent="UI" instance=ExtResource("2_pause")]
+unique_name_in_owner = true
+
+[node name="SettingsMenu" parent="UI" instance=ExtResource("3_settings")]
+unique_name_in_owner = true
+
+[node name="BeepSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_beep")
+bus = &"SFX"

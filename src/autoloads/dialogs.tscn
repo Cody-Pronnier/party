@@ -1,0 +1,154 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/autoloads/dialogs.gd" id="1_dialogs"]
+
+[node name="Dialogs" type="CanvasLayer"]
+layer = 90
+script = ExtResource("1_dialogs")
+
+[node name="Busy" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Busy"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Center" type="CenterContainer" parent="Busy"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Busy/Center"]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Busy/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="BusyLabel" type="Label" parent="Busy/Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "BUSY_CONNECTING"
+horizontal_alignment = 1
+
+[node name="BusyCancelButton" type="Button" parent="Busy/Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "COMMON_CANCEL"
+
+[node name="Password" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Password"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Center" type="CenterContainer" parent="Password"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Password/Center"]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Password/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="Password/Center/Panel/VBox"]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "PASSWORD_TITLE"
+horizontal_alignment = 1
+
+[node name="PasswordEdit" type="LineEdit" parent="Password/Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "PASSWORD_PLACEHOLDER"
+max_length = 32
+secret = true
+
+[node name="Buttons" type="HBoxContainer" parent="Password/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="PasswordCancelButton" type="Button" parent="Password/Center/Panel/VBox/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "COMMON_CANCEL"
+
+[node name="PasswordOkButton" type="Button" parent="Password/Center/Panel/VBox/Buttons"]
+theme_type_variation = &"ButtonGreen"
+unique_name_in_owner = true
+layout_mode = 2
+text = "COMMON_OK"
+
+[node name="Message" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Message"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Center" type="CenterContainer" parent="Message"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Message/Center"]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Message/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="MessageLabel" type="Label" parent="Message/Center/Panel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+text = "Message"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="MessageOkButton" type="Button" parent="Message/Center/Panel/VBox"]
+theme_type_variation = &"ButtonGreen"
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "COMMON_OK"

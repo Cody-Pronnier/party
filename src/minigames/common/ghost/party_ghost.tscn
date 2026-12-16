@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/minigames/common/ghost/party_ghost.gd" id="1_ghost"]
+[ext_resource type="Script" path="res://src/minigames/common/player_input.gd" id="2_input"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/jump.ogg" id="3_blast"]
+
+[sub_resource type="SceneReplicationConfig" id="Replication_state"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:charge")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[sub_resource type="SceneReplicationConfig" id="Replication_input"]
+properties/0/path = NodePath(".:move_direction")
+properties/0/spawn = false
+properties/0/replication_mode = 1
+
+[node name="PartyGhost" type="Node3D"]
+script = ExtResource("1_ghost")
+
+[node name="Input" type="Node" parent="."]
+script = ExtResource("2_input")
+
+[node name="InputSynchronizer" type="MultiplayerSynchronizer" parent="Input"]
+replication_config = SubResource("Replication_input")
+
+[node name="StateSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("Replication_state")
+
+[node name="BlastSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("3_blast")
+unit_size = 25.0
+pitch_scale = 0.55
+bus = &"SFX"

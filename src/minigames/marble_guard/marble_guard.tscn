@@ -1,0 +1,181 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/minigames/marble_guard/marble_guard.gd" id="1_game"]
+[ext_resource type="Script" path="res://src/minigames/marble_guard/marble_arena.gd" id="2_arena"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/impact.ogg" id="3_hit"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/fall.ogg" id="4_goal"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/coin.ogg" id="5_launch"]
+[ext_resource type="Script" path="res://src/minigames/marble_guard/environment/marble_guard_scenery.gd" id="6_scenery"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
+sky_top_color = Color(0.95, 0.86, 0.74, 1)
+sky_horizon_color = Color(0.98, 0.9, 0.8, 1)
+ground_bottom_color = Color(0.55, 0.42, 0.32, 1)
+ground_horizon_color = Color(0.98, 0.9, 0.8, 1)
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMat")
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+ambient_light_energy = 0.8
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.9
+glow_bloom = 0.1
+
+[sub_resource type="StandardMaterial3D" id="PadMat"]
+albedo_color = Color(0.25, 0.2, 0.45, 1)
+metallic = 0.5
+roughness = 0.3
+emission_enabled = true
+emission = Color(0.9, 0.5, 1, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="CylinderMesh" id="PadMesh"]
+material = SubResource("PadMat")
+top_radius = 1.1
+bottom_radius = 1.3
+height = 0.12
+radial_segments = 24
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="CrystalMat"]
+albedo_color = Color(1, 0.75, 1, 0.85)
+transparency = 1
+metallic = 0.3
+roughness = 0.05
+emission_enabled = true
+emission = Color(1, 0.45, 0.95, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="CylinderMesh" id="CrystalTop"]
+material = SubResource("CrystalMat")
+top_radius = 0.0
+bottom_radius = 0.55
+height = 0.8
+radial_segments = 4
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CrystalBottom"]
+material = SubResource("CrystalMat")
+top_radius = 0.55
+bottom_radius = 0.0
+height = 0.8
+radial_segments = 4
+rings = 1
+
+
+[node name="MarbleGuard" type="Node3D"]
+script = ExtResource("1_game")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.25, 0.433013, 0, 0.866025, 0.5, -0.5, -0.433013, 0.75, 0, 10, 0)
+light_color = Color(1, 0.9, 0.78, 1)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.6, 0.8, 0, -0.8, 0.6, 0, 20, 16)
+fov = 50.0
+current = true
+
+[node name="Arena" type="Node3D" parent="."]
+script = ExtResource("2_arena")
+
+[node name="Launcher" type="Node3D" parent="."]
+
+[node name="Pad" type="MeshInstance3D" parent="Launcher"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("PadMesh")
+
+[node name="Crystal" type="Node3D" parent="Launcher"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+
+[node name="Top" type="MeshInstance3D" parent="Launcher/Crystal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh = SubResource("CrystalTop")
+
+[node name="Bottom" type="MeshInstance3D" parent="Launcher/Crystal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+mesh = SubResource("CrystalBottom")
+
+[node name="Glow" type="OmniLight3D" parent="Launcher/Crystal"]
+light_color = Color(1, 0.5, 0.95, 1)
+light_energy = 2.0
+omni_range = 6.0
+
+[node name="Scenery" type="Node3D" parent="."]
+script = ExtResource("6_scenery")
+
+[node name="Paddles" type="Node3D" parent="."]
+
+[node name="Balls" type="Node3D" parent="."]
+
+[node name="PaddleSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("res://src/minigames/marble_guard/paddle/guard_paddle.tscn")
+spawn_path = NodePath("../Paddles")
+
+[node name="BallSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("res://src/minigames/marble_guard/ball/marble_ball.tscn")
+spawn_path = NodePath("../Balls")
+
+[node name="HitSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("3_hit")
+unit_size = 25.0
+max_polyphony = 4
+bus = &"SFX"
+
+[node name="GoalSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_goal")
+bus = &"SFX"
+
+[node name="LaunchSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_launch")
+volume_db = -6.0
+bus = &"SFX"
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TopBar" type="HBoxContainer" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 40.0
+offset_top = 130.0
+offset_right = -40.0
+offset_bottom = 190.0
+grow_horizontal = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="LivesLabel" type="Label" parent="HUD/TopBar"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+auto_translate_mode = 2
+
+[node name="TimerLabel" type="Label" parent="HUD/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "120"
+auto_translate_mode = 2
+
+[node name="FeedLabel" type="Label" parent="HUD"]
+unique_name_in_owner = true
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -120.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"HeaderMedium"
+horizontal_alignment = 1
+auto_translate_mode = 2

@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/minigames/slot_race/car/slot_car.gd" id="1_car"]
+[ext_resource type="Script" path="res://src/core/state_machine/state_machine.gd" id="2_sm"]
+[ext_resource type="Script" path="res://src/minigames/slot_race/car/states/car_racing_state.gd" id="3_racing"]
+[ext_resource type="Script" path="res://src/minigames/slot_race/car/states/car_off_state.gd" id="4_off"]
+[ext_resource type="Script" path="res://src/minigames/slot_race/car/states/car_finished_state.gd" id="5_finished"]
+[ext_resource type="Script" path="res://src/minigames/common/player_input.gd" id="6_input"]
+
+[sub_resource type="BoxMesh" id="FlagMesh"]
+size = Vector3(0.04, 0.28, 0.22)
+
+[sub_resource type="CylinderMesh" id="PoleMesh"]
+top_radius = 0.015
+bottom_radius = 0.015
+height = 0.7
+
+[sub_resource type="SceneReplicationConfig" id="Replication_state"]
+properties/0/path = NodePath(".:distance")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:speed")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:slip")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath(".:is_off")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+
+[sub_resource type="SceneReplicationConfig" id="Replication_input"]
+properties/0/path = NodePath(".:move_direction")
+properties/0/spawn = false
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:held_actions")
+properties/1/spawn = false
+properties/1/replication_mode = 1
+
+[node name="SlotCar" type="Node3D"]
+script = ExtResource("1_car")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Body" type="Node3D" parent="Visual"]
+
+[node name="Pole" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0.5)
+mesh = SubResource("PoleMesh")
+
+[node name="Flag" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0.62)
+mesh = SubResource("FlagMesh")
+
+[node name="NameLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+pixel_size = 0.012
+billboard = 1
+no_depth_test = true
+font_size = 36
+outline_size = 12
+auto_translate_mode = 2
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_sm")
+initial_state = NodePath("Racing")
+auto_process = false
+
+[node name="Racing" type="Node" parent="StateMachine"]
+script = ExtResource("3_racing")
+
+[node name="Off" type="Node" parent="StateMachine"]
+script = ExtResource("4_off")
+
+[node name="Finished" type="Node" parent="StateMachine"]
+script = ExtResource("5_finished")
+
+[node name="Input" type="Node" parent="."]
+script = ExtResource("6_input")
+
+[node name="InputSynchronizer" type="MultiplayerSynchronizer" parent="Input"]
+replication_config = SubResource("Replication_input")
+
+[node name="StateSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("Replication_state")

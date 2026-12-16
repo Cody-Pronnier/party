@@ -1,0 +1,284 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/minigames/absurd_quiz/absurd_quiz.gd" id="1_quiz"]
+[ext_resource type="Script" path="res://src/core/state_machine/state_machine.gd" id="2_sm"]
+[ext_resource type="Script" path="res://src/minigames/absurd_quiz/phases/quiz_idle_state.gd" id="3_idle"]
+[ext_resource type="Script" path="res://src/minigames/absurd_quiz/phases/quiz_question_state.gd" id="4_question"]
+[ext_resource type="Script" path="res://src/minigames/absurd_quiz/phases/quiz_target_state.gd" id="5_target"]
+[ext_resource type="Script" path="res://src/minigames/absurd_quiz/phases/quiz_reveal_state.gd" id="6_reveal"]
+[ext_resource type="Script" path="res://src/minigames/absurd_quiz/phases/quiz_ready_state.gd" id="12_ready"]
+[ext_resource type="Script" path="res://src/minigames/absurd_quiz/environment/absurd_quiz_scenery.gd" id="13_scenery"]
+[ext_resource type="Script" path="res://src/minigames/absurd_quiz/quiz_glyph_view.gd" id="7_glyph"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/jump.ogg" id="8_question"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/coin.ogg" id="9_right"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/impact.ogg" id="10_wrong"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/fall.ogg" id="11_hit"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
+sky_top_color = Color(0.16, 0.08, 0.3, 1)
+sky_horizon_color = Color(0.45, 0.2, 0.55, 1)
+ground_bottom_color = Color(0.08, 0.04, 0.15, 1)
+ground_horizon_color = Color(0.45, 0.2, 0.55, 1)
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMat")
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="Mat0"]
+albedo_color = Color(1, 0.35, 0.4, 1)
+emission_enabled = true
+emission = Color(1, 0.35, 0.4, 1)
+emission_energy_multiplier = 0.25
+
+[sub_resource type="TorusMesh" id="Mesh0"]
+material = SubResource("Mat0")
+
+[sub_resource type="StandardMaterial3D" id="Mat1"]
+albedo_color = Color(1, 0.75, 0.2, 1)
+emission_enabled = true
+emission = Color(1, 0.75, 0.2, 1)
+emission_energy_multiplier = 0.25
+
+[sub_resource type="SphereMesh" id="Mesh1"]
+material = SubResource("Mat1")
+
+[sub_resource type="StandardMaterial3D" id="Mat2"]
+albedo_color = Color(0.35, 0.85, 0.5, 1)
+emission_enabled = true
+emission = Color(0.35, 0.85, 0.5, 1)
+emission_energy_multiplier = 0.25
+
+[sub_resource type="BoxMesh" id="Mesh2"]
+material = SubResource("Mat2")
+
+[sub_resource type="StandardMaterial3D" id="Mat3"]
+albedo_color = Color(0.35, 0.6, 1, 1)
+emission_enabled = true
+emission = Color(0.35, 0.6, 1, 1)
+emission_energy_multiplier = 0.25
+
+[sub_resource type="PrismMesh" id="Mesh3"]
+material = SubResource("Mat3")
+
+[sub_resource type="StandardMaterial3D" id="Mat4"]
+albedo_color = Color(0.75, 0.45, 1, 1)
+emission_enabled = true
+emission = Color(0.75, 0.45, 1, 1)
+emission_energy_multiplier = 0.25
+
+[sub_resource type="TorusMesh" id="Mesh4"]
+material = SubResource("Mat4")
+
+[sub_resource type="StandardMaterial3D" id="Mat5"]
+albedo_color = Color(1, 0.55, 0.25, 1)
+emission_enabled = true
+emission = Color(1, 0.55, 0.25, 1)
+emission_energy_multiplier = 0.25
+
+[sub_resource type="BoxMesh" id="Mesh5"]
+material = SubResource("Mat5")
+
+[sub_resource type="StandardMaterial3D" id="Mat6"]
+albedo_color = Color(0.3, 0.9, 0.9, 1)
+emission_enabled = true
+emission = Color(0.3, 0.9, 0.9, 1)
+emission_energy_multiplier = 0.25
+
+[sub_resource type="SphereMesh" id="Mesh6"]
+material = SubResource("Mat6")
+
+[sub_resource type="StandardMaterial3D" id="Mat7"]
+albedo_color = Color(1, 0.45, 0.75, 1)
+emission_enabled = true
+emission = Color(1, 0.45, 0.75, 1)
+emission_energy_multiplier = 0.25
+
+[sub_resource type="PrismMesh" id="Mesh7"]
+material = SubResource("Mat7")
+
+[node name="AbsurdQuiz" type="Node3D"]
+script = ExtResource("1_quiz")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Light" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+current = true
+fov = 60.0
+
+[node name="Scenery" type="Node3D" parent="."]
+script = ExtResource("13_scenery")
+
+[node name="Backdrop" type="Node3D" parent="."]
+
+[node name="Shape0" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.000, -5.500, -27.300)
+mesh = SubResource("Mesh0")
+
+[node name="Shape1" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 19.303, 0.000, -19.303)
+mesh = SubResource("Mesh1")
+
+[node name="Shape2" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 27.300, 5.500, -0.000)
+mesh = SubResource("Mesh2")
+
+[node name="Shape3" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 19.303, -5.500, 19.303)
+mesh = SubResource("Mesh3")
+
+[node name="Shape4" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.000, 0.000, 27.300)
+mesh = SubResource("Mesh4")
+
+[node name="Shape5" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -19.303, 5.500, 19.303)
+mesh = SubResource("Mesh5")
+
+[node name="Shape6" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -27.300, -5.500, 0.000)
+mesh = SubResource("Mesh6")
+
+[node name="Shape7" type="MeshInstance3D" parent="Backdrop"]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -19.303, 0.000, -19.303)
+mesh = SubResource("Mesh7")
+
+[node name="Phases" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_sm")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="Phases"]
+script = ExtResource("3_idle")
+
+[node name="Ready" type="Node" parent="Phases"]
+script = ExtResource("12_ready")
+
+[node name="Question" type="Node" parent="Phases"]
+script = ExtResource("4_question")
+
+[node name="Target" type="Node" parent="Phases"]
+script = ExtResource("5_target")
+
+[node name="Reveal" type="Node" parent="Phases"]
+script = ExtResource("6_reveal")
+
+[node name="QuestionSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_question")
+pitch_scale = 1.4
+bus = &"SFX"
+
+[node name="RightSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_right")
+bus = &"SFX"
+
+[node name="WrongSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_wrong")
+pitch_scale = 0.7
+bus = &"SFX"
+
+[node name="HitSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_hit")
+bus = &"SFX"
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Layout" type="VBoxContainer" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 118.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="QuestionPanel" type="PanelContainer" parent="HUD/Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1500, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="QuestionBox" type="VBoxContainer" parent="HUD/Layout/QuestionPanel"]
+custom_minimum_size = Vector2(0, 225)
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="QuestionLabel" type="Label" parent="HUD/Layout/QuestionPanel/QuestionBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1400, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"HeaderLarge"
+horizontal_alignment = 1
+autowrap_mode = 3
+auto_translate_mode = 2
+
+[node name="ReferenceGlyph" type="Control" parent="HUD/Layout/QuestionPanel/QuestionBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 140)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+script = ExtResource("7_glyph")
+
+[node name="TimeBar" type="ProgressBar" parent="HUD/Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(760, 18)
+layout_mode = 2
+size_flags_horizontal = 4
+show_percentage = false
+
+[node name="Diamond" type="Control" parent="HUD/Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1180, 430)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="StatusLabel" type="Label" parent="HUD/Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+horizontal_alignment = 1
+vertical_alignment = 1
+auto_translate_mode = 2
+
+[node name="LivesRow" type="HBoxContainer" parent="HUD/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="CountdownLabel" type="Label" parent="HUD"]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -110.0
+offset_right = 200.0
+offset_bottom = 190.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"Huge"
+theme_override_font_sizes/font_size = 220
+horizontal_alignment = 1
+vertical_alignment = 1
+auto_translate_mode = 2

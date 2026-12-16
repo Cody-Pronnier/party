@@ -1,0 +1,37 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://src/autoloads/match_manager.gd" id="1_mm"]
+[ext_resource type="Resource" path="res://src/minigames/minigame_catalog.tres" id="2_cat"]
+[ext_resource type="Script" path="res://src/core/state_machine/state_machine.gd" id="3_sm"]
+[ext_resource type="Script" path="res://src/match/states/match_idle_state.gd" id="4_idle"]
+[ext_resource type="Script" path="res://src/match/states/match_intro_state.gd" id="5_intro"]
+[ext_resource type="Script" path="res://src/match/states/match_playing_state.gd" id="6_play"]
+[ext_resource type="Script" path="res://src/match/states/match_round_result_state.gd" id="7_result"]
+[ext_resource type="Script" path="res://src/match/states/match_end_state.gd" id="8_end"]
+[ext_resource type="Script" path="res://src/match/states/match_vote_state.gd" id="9_vote"]
+
+[node name="MatchManager" type="Node"]
+script = ExtResource("1_mm")
+catalog = ExtResource("2_cat")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_sm")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("4_idle")
+
+[node name="Vote" type="Node" parent="StateMachine"]
+script = ExtResource("9_vote")
+
+[node name="Intro" type="Node" parent="StateMachine"]
+script = ExtResource("5_intro")
+
+[node name="Playing" type="Node" parent="StateMachine"]
+script = ExtResource("6_play")
+
+[node name="RoundResult" type="Node" parent="StateMachine"]
+script = ExtResource("7_result")
+
+[node name="MatchEnd" type="Node" parent="StateMachine"]
+script = ExtResource("8_end")

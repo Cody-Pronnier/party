@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MinigameCatalog" format=3]
+
+[ext_resource type="Script" path="res://src/minigames/minigame_catalog.gd" id="1_cat"]
+[ext_resource type="Script" path="res://src/minigames/minigame_definition.gd" id="2_def"]
+[ext_resource type="Resource" path="res://src/minigames/sumo_joust/sumo_joust_definition.tres" id="3_sumo"]
+[ext_resource type="Resource" path="res://src/minigames/marble_guard/marble_guard_definition.tres" id="4_marble"]
+[ext_resource type="Resource" path="res://src/minigames/freeze_race/freeze_race_definition.tres" id="5_freeze"]
+[ext_resource type="Resource" path="res://src/minigames/slot_race/slot_race_definition.tres" id="6_slot"]
+[ext_resource type="Resource" path="res://src/minigames/absurd_quiz/absurd_quiz_definition.tres" id="7_quiz"]
+[ext_resource type="Resource" path="res://src/minigames/spin_sweeper/spin_sweeper_definition.tres" id="8_sweep"]
+[ext_resource type="Resource" path="res://src/minigames/rising_tide/rising_tide_definition.tres" id="9_tide"]
+[ext_resource type="Resource" path="res://src/minigames/paint_hop/paint_hop_definition.tres" id="10_paint"]
+[ext_resource type="Resource" path="res://src/minigames/blast_maze/blast_maze_definition.tres" id="11_blast"]
+[ext_resource type="Resource" path="res://src/minigames/echo_loop/echo_loop_definition.tres" id="12_echo"]
+[ext_resource type="Resource" path="res://src/minigames/rope_pit/rope_pit_definition.tres" id="13_rope"]
+[ext_resource type="Resource" path="res://src/minigames/pursuit_ring/pursuit_ring_definition.tres" id="14_pursuit"]
+[ext_resource type="Resource" path="res://src/minigames/bumper_race/bumper_race_definition.tres" id="15_bumper"]
+[ext_resource type="Resource" path="res://src/minigames/sky_golf/sky_golf_definition.tres" id="16_golf"]
+
+[resource]
+script = ExtResource("1_cat")
+minigames = Array[ExtResource("2_def")]([ExtResource("3_sumo"), ExtResource("4_marble"), ExtResource("5_freeze"), ExtResource("6_slot"), ExtResource("7_quiz"), ExtResource("8_sweep"), ExtResource("9_tide"), ExtResource("10_paint"), ExtResource("11_blast"), ExtResource("12_echo"), ExtResource("13_rope"), ExtResource("14_pursuit"), ExtResource("15_bumper"), ExtResource("16_golf")])
