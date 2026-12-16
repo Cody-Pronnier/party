@@ -10,6 +10,9 @@
 Extensions installées dans `addons/` : **GodotSteam 4.15 (GDExtension)** et **SteamMultiplayerPeer** (expressobits).
 L'App ID utilisé est **480 (Spacewar)** : remplacez-le dans `src/core/game_config.gd` quand vous aurez le vôtre.
 
+Git : `.godot/` (cache d'import), `executable/` (exports) et `tests/` ne sont pas versionnés. Les
+binaires GodotSteam d'`addons/` le sont (le projet s'ouvre directement après un clone).
+
 ## Architecture
 
 ```
